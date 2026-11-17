@@ -1,15 +1,15 @@
 @import 'tailwindcss';
 
+/* Цвета и шрифт — как в приложении (Figma «КОТТ · Android v2») */
 @theme {
-  --color-paper: #F5F1EA;
-  --color-paper-deep: #ECE5D8;
-  --color-ink: #222222;
-  --color-ink-soft: #55504A;
-  --color-accent: #C8553D;
-  --color-accent-ink: #A3402B;
-  --color-tape: #E6D9BC;
-  --font-serif: 'Playfair Display', Georgia, serif;
-  --font-sans: 'Inter', system-ui, sans-serif;
+  --color-paper: #FBFBF9;
+  --color-surface: #F4F4F1;
+  --color-surface-2: #E8E8E3;
+  --color-line: #D9D9D4;
+  --color-ink: #121212;
+  --color-ink-soft: #64646A;
+  --color-accent: #E0382B;
+  --font-sans: 'Onest', system-ui, sans-serif;
 }
 
 @layer base {
@@ -24,25 +24,9 @@
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
   }
-  body {
-    /* лёгкое бумажное зерно */
-    background-image: radial-gradient(rgba(34, 34, 34, 0.035) 1px, transparent 1px);
-    background-size: 3px 3px;
-  }
   :focus-visible {
     outline: 3px solid var(--color-ink);
     outline-offset: 3px;
-    border-radius: 6px;
+    border-radius: 8px;
   }
-}
-
-@utility tape {
-  background: color-mix(in srgb, var(--color-tape) 82%, transparent);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
-  clip-path: polygon(0 8%, 4% 0, 9% 10%, 14% 0, 20% 9%, 26% 0, 32% 8%, 38% 0, 44% 10%, 50% 0, 56% 9%, 62% 0, 68% 10%, 74% 0, 80% 8%, 86% 0, 92% 9%, 96% 0, 100% 10%, 100% 90%, 96% 100%, 91% 92%, 86% 100%, 80% 91%, 74% 100%, 68% 92%, 62% 100%, 56% 91%, 50% 100%, 44% 92%, 38% 100%, 32% 90%, 26% 100%, 20% 91%, 14% 100%, 9% 90%, 4% 100%, 0 92%);
-}
-
-@utility paper-card {
-  background: #FFFDF8;
-  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04), 0 8px 24px -12px rgba(60, 40, 20, 0.25);
 }

@@ -1,6 +1,5 @@
 import { Send } from 'lucide-react'
 import { CONTACT_EMAIL, PROMO_BOT_URL, PROMO_MAIL_URL } from '../config'
-import { Stamp, Tape, TornEdge } from './Paper'
 
 const steps = [
   'Установите КОТТ по инструкции выше.',
@@ -10,45 +9,44 @@ const steps = [
 
 export default function Free100() {
   return (
-    <section aria-labelledby="free-title" className="overflow-x-clip">
-      <TornEdge fill="#ECE5D8" />
-      <div className="bg-paper-deep">
-        <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 lg:py-20">
-          <div className="paper-card relative mx-auto max-w-3xl rotate-[-0.6deg] rounded-sm p-6 sm:p-10">
-            <Tape className="-top-3 left-8 -rotate-6" />
-            <Stamp className="absolute -top-6 -right-2 size-24 rotate-12 bg-[#FFFDF8] text-[11px] leading-tight sm:-right-8 sm:size-28">
-              Premium
-              <br />0 ₽
-            </Stamp>
-            <h2 id="free-title" className="max-w-[78%] font-serif text-4xl leading-tight font-bold sm:text-5xl">
-              Первые 100: бесплатно
+    <section aria-labelledby="free-title" className="px-3 sm:px-6">
+      <div className="mx-auto max-w-6xl overflow-hidden rounded-[2.5rem] bg-ink text-paper">
+        <div className="grid gap-10 px-6 py-12 sm:px-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-16 lg:px-16 lg:py-20">
+          <div>
+            <p className="text-[13px] font-semibold tracking-[0.16em] text-paper/60 uppercase">Подарок</p>
+            <p aria-hidden className="mt-2 text-[7.5rem] leading-[0.85] font-extrabold tracking-[-0.05em] sm:text-[10rem]">
+              100
+            </p>
+            <h2 id="free-title" className="mt-4 text-3xl leading-tight font-extrabold tracking-tight sm:text-4xl">
+              Первые 100: Premium бесплатно
             </h2>
-            <p className="mt-4 text-[17px] leading-relaxed">
+          </div>
+
+          <div>
+            <p className="text-[17px] leading-relaxed text-paper/85">
               Первые 100 пользователей получают Premium бесплатно, раз и навсегда. Ни сейчас, ни потом платить не нужно. Одно устройство и один Telegram-аккаунт получают Premium один раз.
             </p>
-
-            <ol className="mt-6 space-y-3 text-[16px] leading-relaxed">
+            <ol className="mt-7 space-y-4 text-[16px] leading-relaxed">
               {steps.map((t, i) => (
-                <li key={t} className="flex gap-3">
-                  <span aria-hidden className="font-serif text-xl leading-none font-bold text-accent-ink">
-                    {i + 1}.
+                <li key={t} className="flex gap-4">
+                  <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full bg-paper text-[15px] font-semibold text-ink">
+                    {i + 1}
                   </span>
-                  <span>{t}</span>
+                  <span className="pt-0.5">{t}</span>
                 </li>
               ))}
             </ol>
-
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
               <a
                 href={PROMO_BOT_URL}
-                className="inline-flex min-h-14 items-center justify-center gap-2 rounded-2xl border-2 border-ink bg-ink px-6 text-lg font-semibold text-paper transition-colors hover:bg-paper hover:text-ink"
+                className="inline-flex min-h-14 shrink-0 items-center justify-center gap-2 rounded-2xl bg-paper px-6 text-lg font-semibold whitespace-nowrap text-ink transition-colors hover:bg-surface-2"
               >
                 <Send aria-hidden className="size-5" />
                 Открыть бота в Telegram
               </a>
-              <p className="text-[15px] text-ink-soft">
+              <p className="text-[15px] text-paper/70">
                 Нет Telegram? Напишите на{' '}
-                <a href={PROMO_MAIL_URL} className="font-semibold text-ink underline underline-offset-4">
+                <a href={PROMO_MAIL_URL} className="font-semibold text-paper underline underline-offset-4">
                   {CONTACT_EMAIL}
                 </a>
               </p>
@@ -56,7 +54,6 @@ export default function Free100() {
           </div>
         </div>
       </div>
-      <TornEdge fill="#ECE5D8" flip />
     </section>
   )
 }

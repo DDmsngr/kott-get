@@ -1,4 +1,5 @@
 import { Plus } from 'lucide-react'
+import { Eyebrow } from './Paper'
 
 const faq = [
   {
@@ -19,18 +20,19 @@ const faq = [
 
 export default function Faq() {
   return (
-    <section aria-labelledby="faq-title" className="mx-auto max-w-3xl px-5 py-14 sm:px-8 lg:py-24">
-      <h2 id="faq-title" className="font-serif text-4xl font-bold sm:text-5xl">
-        Вопросы
+    <section aria-labelledby="faq-title" className="mx-auto max-w-3xl px-5 py-16 sm:px-8 lg:py-24">
+      <Eyebrow>Вопросы</Eyebrow>
+      <h2 id="faq-title" className="mt-3 text-4xl leading-[1.05] font-extrabold tracking-tight sm:text-5xl">
+        Частые вопросы
       </h2>
-      <div className="mt-8 divide-y divide-dashed divide-ink/25 border-y border-dashed border-ink/25">
+      <div className="mt-8 divide-y divide-line border-y border-line">
         {faq.map(({ q, a }) => (
           <details key={q} className="group">
             <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 py-4 text-lg font-semibold [&::-webkit-details-marker]:hidden">
               {q}
               <Plus
                 aria-hidden
-                className="size-5 shrink-0 text-accent-ink transition-transform group-open:rotate-45 motion-reduce:transition-none"
+                className="size-5 shrink-0 transition-transform group-open:rotate-45 motion-reduce:transition-none"
               />
             </summary>
             <p className="pb-5 text-[16px] leading-relaxed text-ink-soft">{a}</p>
