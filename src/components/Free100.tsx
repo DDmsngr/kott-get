@@ -7,18 +7,29 @@ const steps = [
   'Откройте бота в Telegram и отправьте ему этот ID: Premium включится на вашем устройстве.',
 ]
 
-export default function Free100() {
+export default function Free100({ remaining }: { remaining: number | null }) {
+  if (remaining === 0) {
+    return (
+      <section id="free-title" className="mx-auto max-w-6xl rounded-2xl bg-ink px-6 py-12 text-center text-paper">
+        <h2 className="text-3xl font-extrabold">Акция завершена</h2>
+        <p className="mt-3">Все 100 бесплатных активаций Premium выданы.</p>
+      </section>
+    )
+  }
+
   return (
     <section aria-labelledby="free-title" className="px-3 sm:px-6">
       <div className="mx-auto max-w-6xl overflow-hidden rounded-2xl bg-ink text-paper">
         <div className="grid gap-10 px-6 py-12 sm:px-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-16 lg:px-16 lg:py-20">
           <div>
-            <p className="text-[13px] font-semibold tracking-[0.16em] text-paper/60 uppercase">Подарок</p>
+            <p className="text-[13px] font-semibold tracking-[0.16em] text-paper/60 uppercase">{remaining === null ? 'Подарок' : 'Осталось активаций'}</p>
             <p aria-hidden className="mt-2 text-[7.5rem] leading-[0.85] font-extrabold tracking-[-0.05em] sm:text-[10rem]">
-              100
+              {remaining ?? 100}
+              {remaining !== null && <span className="ml-3 text-3xl tracking-tight text-paper/70">из 100</span>}
             </p>
             <h2 id="free-title" className="mt-4 text-3xl leading-tight font-extrabold tracking-tight sm:text-4xl">
-              Первые 100: Premium бесплатно
+              Premium бесплатно
+              {remaining !== null && <span className="sr-only">. Осталось активаций — {remaining} из 100</span>}
             </h2>
           </div>
 

@@ -40,7 +40,7 @@ export function DownloadButton({ release }: { release: Release }) {
   )
 }
 
-export default function Hero({ release }: { release: Release }) {
+export default function Hero({ release, remaining }: { release: Release; remaining: number | null }) {
   return (
     <header className="relative overflow-x-clip">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 pt-5 sm:px-8 sm:pt-7">
@@ -73,9 +73,21 @@ export default function Hero({ release }: { release: Release }) {
           </m.div>
 
           <m.div {...rise(5)} className="mt-5">
-            <a href="#free-title" className="inline-flex items-center gap-2 rounded-xl bg-surface px-4 py-3 text-sm font-semibold hover:bg-surface-2">
+            <a href="#free-title" className="flex max-w-md items-center gap-3 rounded-xl bg-surface px-4 py-3 text-sm font-semibold hover:bg-surface-2">
               <Gift aria-hidden className="size-5 shrink-0 text-accent" />
-              Первым 100 пользователям — Premium бесплатно
+              <span className="flex-1" aria-live="polite">
+                {remaining === 0 ? 'Все 100 активаций Premium выданы' : 'Premium бесплатно'}
+                {remaining !== 0 && (
+                  <span className="mt-0.5 block font-medium text-ink-soft">
+                    {remaining === null ? 'Для первых 100 пользователей' : `Осталось активаций — ${remaining} из 100`}
+                  </span>
+                )}
+                {remaining !== null && remaining > 0 && (
+                  <span aria-hidden className="mt-2 block h-1 overflow-hidden rounded-full bg-line">
+                    <span className="block h-full rounded-full bg-accent" style={{ width: `${remaining}%` }} />
+                  </span>
+                )}
+              </span>
               <ArrowDown aria-hidden className="size-4 shrink-0" />
             </a>
           </m.div>
