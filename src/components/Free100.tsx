@@ -10,7 +10,7 @@ const steps = [
 export default function Free100() {
   return (
     <section aria-labelledby="free-title" className="px-3 sm:px-6">
-      <div className="mx-auto max-w-6xl overflow-hidden rounded-[2.5rem] bg-ink text-paper">
+      <div className="mx-auto max-w-6xl overflow-hidden rounded-2xl bg-ink text-paper">
         <div className="grid gap-10 px-6 py-12 sm:px-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-16 lg:px-16 lg:py-20">
           <div>
             <p className="text-[13px] font-semibold tracking-[0.16em] text-paper/60 uppercase">Подарок</p>

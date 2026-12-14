@@ -9,7 +9,7 @@ export default function Footer() {
       <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-10 sm:flex-row sm:items-end sm:justify-between sm:px-8">
         <div>
           <div className="flex items-center gap-3">
-            <Logo className="size-10 text-ink" />
+            <Logo className="size-10" />
             <p className="text-2xl font-extrabold tracking-tight">КОТТ</p>
           </div>
           <p className="mt-3 text-[15px] text-ink-soft">Книга описи творческих товаров. Сделано вместе с художниками.</p>

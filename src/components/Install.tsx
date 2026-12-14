@@ -18,7 +18,7 @@ function Dialog({ title, text, buttons, hint }: { title?: string; text: string; 
 
 function Step({ n, title, children }: { n: number; title: string; children: ReactNode }) {
   return (
-    <li className="rounded-3xl bg-white p-5 ring-1 ring-line/70 sm:p-7">
+    <li className="rounded-xl bg-white p-5 ring-1 ring-line/70 sm:p-7">
       <div className="flex items-center gap-3">
         <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-full bg-ink text-lg font-semibold text-paper">
           {n}
@@ -88,7 +88,7 @@ export default function Install() {
           </Step>
         </ol>
 
-        <aside className="mt-8 flex max-w-3xl gap-4 rounded-3xl bg-white p-5 ring-1 ring-line/70 sm:p-6">
+        <aside className="mt-8 flex max-w-3xl gap-4 rounded-xl bg-white p-5 ring-1 ring-line/70 sm:p-6">
           <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-surface">
             <ShieldCheck aria-hidden className="size-6" strokeWidth={1.75} />
           </span>

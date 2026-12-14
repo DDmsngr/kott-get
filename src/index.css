@@ -1,8 +1,8 @@
 @import 'tailwindcss';
 
-/* Цвета и шрифт — как в приложении (Figma «КОТТ · Android v2») */
+/* Цвета и шрифт — как в приложении */
 @theme {
-  --color-paper: #FBFBF9;
+  --color-paper: #FFFFFF;
   --color-surface: #F4F4F1;
   --color-surface-2: #E8E8E3;
   --color-line: #D9D9D4;
